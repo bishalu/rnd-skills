@@ -22,6 +22,7 @@ import os
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 import pytest
@@ -133,9 +134,10 @@ def test_a_versioned_interpreter_and_an_equals_model_are_still_counted():
     """`python3.11 .../agent-sandbox run` is the same run, and `--model=opus` the same cap."""
     ps = "\n".join([
         f"python3.11 /home/o/.local/bin/{CLI} run . --prompt-file /tmp/a.md --model opus",
+        f"/opt/Python.app/Contents/MacOS/Python /Users/o/bin/{CLI} run . --prompt-file /tmp/a.md --model opus",
         f"python3 /home/o/.local/bin/{CLI} run . --prompt-file /tmp/b.md --model=opus",
     ])
-    assert gate.count_runs(ps) == (2, 2)
+    assert gate.count_runs(ps) == (3, 3)
 
 
 def test_a_line_mentioning_the_cli_but_not_running_it_is_not_a_run():
@@ -166,9 +168,13 @@ def test_a_narrow_terminal_does_not_hide_the_model_flag(tmp_path):
                   f"m = importlib.util.module_from_spec(s); s.loader.exec_module(m)\n"
                   f"print(json.dumps(m.running_counts()))\n")
         env = dict(os.environ, COLUMNS="80", LINES="24")
-        done = subprocess.run([sys.executable, "-c", reader], capture_output=True,
-                              text=True, timeout=120, env=env)
-        opus, running = json.loads(done.stdout)
+        # A new process takes a moment to show up under its own name.
+        deadline = time.monotonic() + 10
+        running = 0
+        while running == 0 and time.monotonic() < deadline:
+            done = subprocess.run([sys.executable, "-c", reader], capture_output=True,
+                                  text=True, timeout=120, env=env)
+            opus, running = json.loads(done.stdout)
         assert running >= 1, f"the launched run was not seen at all: {done.stdout} {done.stderr}"
         assert opus >= 1, "--model opus fell off the end of the ps line at COLUMNS=80"
     finally:

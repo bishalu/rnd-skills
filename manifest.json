@@ -48,6 +48,12 @@
       "tier": "rnd",
       "path": "skills/dispatch-sandbox-agents",
       "summary": "Dispatches unattended work to agent-sandbox runs and lands their branches; ships the CE gate hook."
+    },
+    {
+      "name": "host-ticket-runner",
+      "tier": "rnd",
+      "path": "skills/host-ticket-runner",
+      "summary": "Runs one headless agent per GitHub issue on the host, without a container, and holds it to the steps until it opens a PR."
     }
   ],
   "sources": [

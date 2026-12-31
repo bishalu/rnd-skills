@@ -24,6 +24,7 @@ symlink at `<project>/.claude/skills/<name>`, which Claude Code picks up as a pr
 | `frontend-iteration` | Screenshot-graded polish loop for one UI element |
 | `milestone-supervisor` | Supervises a spec's numbered milestones built unattended in agent-sandbox runs |
 | `dispatch-sandbox-agents` | Dispatches one-off jobs and tickets to agent-sandbox runs; ships the CE gate hook |
+| `host-ticket-runner` | Runs one headless agent per GitHub issue on your own machine, without a container, through to an open pull request |
 
 `manifest.json` is the source of truth; `scripts/link.sh list` prints it.
 
@@ -70,11 +71,12 @@ worktree's link is ignored immediately.
 
 ```bash
 scripts/link.test.sh
+python3 skills/host-ticket-runner/htr_test.py
 uv run --with pytest --with duckdb pytest -q scripts skills/dispatch-sandbox-agents skills/milestone-supervisor
 bash skills/milestone-supervisor/run-milestones.test.sh   # the driver, about 20 minutes; run it alone
 ```
 
-The first two also run in the pre-push hook. `./scripts/check --install` sets up the commit and push gate; see
+The first three also run in the pre-push hook. `./scripts/check --install` sets up the commit and push gate; see
 [AGENTS.md](AGENTS.md) for what it checks.
 
 Runs `link.sh` against throwaway repositories under `$TMPDIR` (default `/tmp`) with a fake `$HOME`: a plain repo, a
