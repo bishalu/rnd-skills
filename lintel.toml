@@ -16,6 +16,12 @@ tiers = ["push"]
 offline = true
 
 [[gate.step]]
+name = "ticket runner tests"
+run = ["python3", "skills/host-ticket-runner/htr_test.py"]
+tiers = ["push"]
+offline = true
+
+[[gate.step]]
 name = "pytest over scripts/ and the milestone and dispatch skills"
 run = ["uvx", "--offline", "-q", "--with", "duckdb==2.0.1", "pytest@8.4.2", "-q", "-p", "no:cacheprovider", "scripts",
        "skills/dispatch-sandbox-agents", "skills/milestone-supervisor"]

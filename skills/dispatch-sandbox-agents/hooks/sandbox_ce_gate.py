@@ -114,8 +114,8 @@ def out(decision=None, reason=None, context=None):
 
 # Count the agent-sandbox process itself, not the shells that launched it (each run shows up
 # once as `bash -c ... agent-sandbox run ...` and once as `python3 .../agent-sandbox run ...`).
-# Any python, versioned or not: `python3.11 .../agent-sandbox run` is the same run.
-OWN_PROCESS = re.compile(r"^(\S*python[0-9.]*\s+)?\S*/?agent-sandbox (run|enter)\b")
+# Any python, versioned or not: `python3.11 .../agent-sandbox run` is the same run. macOS calls it `Python`.
+OWN_PROCESS = re.compile(r"^(\S*[Pp]ython[0-9.]*\s+)?\S*/?agent-sandbox (run|enter)\b")
 
 
 def count_runs(ps):

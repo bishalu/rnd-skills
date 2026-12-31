@@ -145,7 +145,7 @@ check "linking every skill exits 0" test "$RC" -eq 0
 run python3 "$REPO/scripts/project-settings.py" apply dispatch-sandbox-agents milestone-supervisor --project "$L"
 check "applying every skill's project settings exits 0" test "$RC" -eq 0
 check "the project's .claude holds only skills/ and settings.local.json" \
-  test "$(find "$L/.claude" -mindepth 1 -maxdepth 1 -printf '%f\n' | sort | paste -sd' ')" = "settings.local.json skills"
+  test "$(ls -A "$L/.claude" | LC_ALL=C sort | paste -sd' ' -)" = "settings.local.json skills"
 links_ok=1
 for n in "${ALL[@]}"; do
   [[ $(readlink "$L/.claude/skills/$n") == "$REPO/skills/$n" ]] || links_ok=0

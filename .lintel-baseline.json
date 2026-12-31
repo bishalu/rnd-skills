@@ -24,6 +24,16 @@
  "skills/dispatch-sandbox-agents/scripts/frontier_test.py": {
   "validate-external-data": 1
  },
+ "skills/host-ticket-runner/htr.py": {
+  "validate-external-data": 2
+ },
+ "skills/host-ticket-runner/htr_hooks.py": {
+  "validate-external-data": 4
+ },
+ "skills/host-ticket-runner/htr_test.py": {
+  "no-hardcoded-data-paths": 3,
+  "validate-external-data": 12
+ },
  "skills/milestone-supervisor/grade.py": {
   "validate-external-data": 19
  },
