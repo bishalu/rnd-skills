@@ -13,7 +13,7 @@ not bundled.
 ## Ideas behind `dispatch-sandbox-agents`
 
 No code, and no licence attaches. These published practices, and short quoted phrases from them, shaped the skill
-(moved here from agent-skill-stack's CREDITS.md):
+(moved here from curated-skills' CREDITS.md):
 
 - [Anthropic, "How we built our multi-agent research system"](https://www.anthropic.com/engineering/multi-agent-research-system).
   The orchestrator-worker split, and the four things a delegated task must carry: "an objective, an output format,

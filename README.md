@@ -1,11 +1,11 @@
-# skills-rnd
+# rnd-skills
 
 Experimental research-and-development skills for Claude Code. They are drafts: rules distilled from a few projects,
 not tested across many, and they change without notice. Nothing here loads by default. Each project opts in to the
 skills it wants with `scripts/link.sh`, one symlink per skill.
 
-These skills are not part of [agent-skill-stack](https://github.com/bishalu/agent-skill-stack) and are not installed
-by it.
+These skills are not part of [curated-skills](https://github.com/bishalu/curated-skills) and are not installed
+by it. The finished skills I wrote are in [bishal-ai-skills](https://github.com/bishalu/bishal-ai-skills).
 
 Claude Code loads every skill under `~/.claude/skills` in every session, and each one costs part of the skill-listing
 budget whether or not the session needs it. The skills here are domain-specific (job applications, ML training,
@@ -36,13 +36,13 @@ scripts/link.sh link shinka search-router optuna-search --project ~/code/myproje
 
 # or from inside the project (DIR defaults to the current directory)
 cd ~/code/myproject
-/path/to/skills-rnd/scripts/link.sh link training-iteration
+/path/to/rnd-skills/scripts/link.sh link training-iteration
 
 # opt out
-/path/to/skills-rnd/scripts/link.sh unlink training-iteration
+/path/to/rnd-skills/scripts/link.sh unlink training-iteration
 
 # what is available, and what this project links
-/path/to/skills-rnd/scripts/link.sh list
+/path/to/rnd-skills/scripts/link.sh list
 ```
 
 What `link` does, per skill:
@@ -92,13 +92,13 @@ commands never arrives with a link, so this is a second, explicit step per proje
 
 ```bash
 cd ~/code/myproject
-/path/to/skills-rnd/scripts/link.sh link milestone-supervisor dispatch-sandbox-agents
-/path/to/skills-rnd/scripts/project-settings.py apply dispatch-sandbox-agents milestone-supervisor --dry-run
-/path/to/skills-rnd/scripts/project-settings.py apply dispatch-sandbox-agents milestone-supervisor
+/path/to/rnd-skills/scripts/link.sh link milestone-supervisor dispatch-sandbox-agents
+/path/to/rnd-skills/scripts/project-settings.py apply dispatch-sandbox-agents milestone-supervisor --dry-run
+/path/to/rnd-skills/scripts/project-settings.py apply dispatch-sandbox-agents milestone-supervisor
 
 # opt out: settings first, then the links
-/path/to/skills-rnd/scripts/project-settings.py remove dispatch-sandbox-agents milestone-supervisor
-/path/to/skills-rnd/scripts/link.sh unlink milestone-supervisor dispatch-sandbox-agents
+/path/to/rnd-skills/scripts/project-settings.py remove dispatch-sandbox-agents milestone-supervisor
+/path/to/rnd-skills/scripts/link.sh unlink milestone-supervisor dispatch-sandbox-agents
 ```
 
 `apply` merges each skill's `project-settings.json` into the project's `.claude/settings.local.json`, which Claude
@@ -118,7 +118,7 @@ agent-sandbox's templates, not registered here; see `skills/dispatch-sandbox-age
 Two rules from the milestone supervisor hold in any project that links it: agents and subagents it launches run on
 Opus at most, and no host `/login` runs while a milestone sandbox does (it revokes the token the agent inside holds).
 
-These two skills came from [agent-skill-stack](https://github.com/bishalu/agent-skill-stack), where their history up
+These two skills came from [curated-skills](https://github.com/bishalu/curated-skills), where their history up
 to the move stays.
 
 ## Manifest format
