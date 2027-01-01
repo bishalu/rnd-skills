@@ -5,7 +5,7 @@ not tested across many, and they change without notice. Nothing here loads by de
 skills it wants with `scripts/link.sh`, one symlink per skill.
 
 These skills are not part of [curated-skills](https://github.com/bishalu/curated-skills) and are not installed
-by it. The finished skills I wrote are in [bishal.ai-skills](https://github.com/bishalu/bishal.ai-skills).
+by it. The finished skills I wrote are in [bishal-ai-skills](https://github.com/bishalu/bishal-ai-skills).
 
 Claude Code loads every skill under `~/.claude/skills` in every session, and each one costs part of the skill-listing
 budget whether or not the session needs it. The skills here are domain-specific (job applications, ML training,
